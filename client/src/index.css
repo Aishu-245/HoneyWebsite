@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 5%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 5%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 5%);
+  --primary: hsl(310, 85%, 30%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222, 47%, 11%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(45, 93%, 47%);
+  --accent-foreground: hsl(222, 47%, 11%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(310, 85%, 30%);
+  --chart-1: hsl(310, 85%, 30%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(180, 7%, 97%);
+  --sidebar-foreground: hsl(210, 25%, 8%);
+  --sidebar-primary: hsl(310, 85%, 30%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(211, 51%, 93%);
+  --sidebar-accent-foreground: hsl(310, 85%, 30%);
+  --sidebar-border: hsl(205, 25%, 91%);
+  --sidebar-ring: hsl(310, 85%, 30%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00), 0px 1px 2px -1px hsl(310, 85%, 30% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00), 0px 1px 2px -1px hsl(310, 85%, 30% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00), 0px 2px 4px -1px hsl(310, 85%, 30% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00), 0px 4px 6px -1px hsl(310, 85%, 30% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00), 0px 8px 10px -1px hsl(310, 85%, 30% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(310, 85%, 30% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(200, 7%, 91%);
+  --card: hsl(228, 10%, 10%);
+  --card-foreground: hsl(0, 0%, 85%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(200, 7%, 91%);
+  --primary: hsl(310, 88%, 53%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(195, 15%, 95%);
+  --secondary-foreground: hsl(210, 25%, 8%);
+  --muted: hsl(0, 0%, 9%);
+  --muted-foreground: hsl(210, 3%, 46%);
+  --accent: hsl(206, 70%, 8%);
+  --accent-foreground: hsl(310, 88%, 53%);
+  --destructive: hsl(356, 91%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(210, 5%, 15%);
+  --input: hsl(208, 28%, 18%);
+  --ring: hsl(310, 85%, 30%);
+  --chart-1: hsl(310, 85%, 30%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(228, 10%, 10%);
+  --sidebar-foreground: hsl(0, 0%, 85%);
+  --sidebar-primary: hsl(310, 85%, 30%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(206, 70%, 8%);
+  --sidebar-accent-foreground: hsl(310, 88%, 53%);
+  --sidebar-border: hsl(206, 16%, 26%);
+  --sidebar-ring: hsl(310, 85%, 30%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+.star-rating {
+  color: #FCD34D;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    z-index: 50;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  .mobile-menu.active {
+    display: block;
+  }
+  
+  /* Enhanced mobile layout */
+  .lg\:col-span-3, .lg\:col-span-6 {
+    order: initial !important;
+  }
+  
+  /* Mobile order adjustment */
+  .order-2 {
+    order: 1;
+  }
+  .order-1 {
+    order: 2;
+  }
+  .order-3 {
+    order: 3;
+  }
+  
+  /* Mobile-specific styling for better layout */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Mobile grid adjustments */
+  @media (max-width: 1024px) {
+    .lg\:grid-cols-12 {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+  
+  /* Product gallery responsive adjustments */
+  .product-image-container {
+    padding: 1.5rem;
+  }
+  
+  .certification-badge {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.checkbox-indeterminate:indeterminate {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.certification-badge {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.sidebar-scroll {
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
